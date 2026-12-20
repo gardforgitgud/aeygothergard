@@ -4,7 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>RSVP — Wedding Invitation</title>
+<title>RSVP Closed — Aey & Gard Wedding</title>
+<script>
+  window.RSVP_CLOSED = true;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.innerHTML = `
+      <main style="min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#fef6f8;color:#4a3540;text-align:center;font-family:Lato,Arial,sans-serif">
+        <section style="max-width:560px">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#a85570">Aey &amp; Gard</div>
+          <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,8vw,64px);font-weight:400;line-height:1.05;margin:18px 0">RSVP is closed</h1>
+          <p style="font-size:17px;line-height:1.7;color:#806773">The response period has ended. Thank you for celebrating this special day with us.</p>
+          <p style="margin-top:28px;font-size:14px;letter-spacing:1px">SATURDAY, 26 DECEMBER 2026<br>EASTIN GRAND HOTEL PHAYATHAI</p>
+        </section>
+      </main>`;
+  });
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -704,6 +718,7 @@ function showToast(msg) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  if (window.RSVP_CLOSED) return;
   init();
   toggleAttendance('yes');
 });

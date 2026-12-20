@@ -134,6 +134,8 @@ function clearWinners() {
 // ════════════════════════════════════════════════════════════
 
 function submitRSVP(p) {
+  return { error: 'RSVP period is closed' };
+
   const sheet = getRSVPSheet();
 
   const fullName  = ((p.firstName || '') + ' ' + (p.lastName || '')).trim();
@@ -191,6 +193,8 @@ function getRSVPs() {
 // ════════════════════════════════════════════════════════════
 
 function submitRevisedRSVP(p) {
+  return { error: 'RSVP period is closed' };
+
   const sheet     = getRevisedRSVPSheet();
   const phone     = formatPhone(p.phone);
   const status    = p.status    || '';
